@@ -111,3 +111,8 @@ Personal API 有請求次數上限（實測 100 次）。Server 內建等待重�
 ## 授權
 
 MIT。Garmin、Garmin Connect 為 Garmin Ltd. 的商標；本專案與 Garmin 無隸屬關係，使用 Personal API 須遵守 Garmin 的條款。
+
+## 雲端版（手機、網頁 AI 也能連）
+不想開電腦、想用手機版或網頁版 AI 查最近資料，可以部署 `cloud/` 的
+Cloudflare Workers 版，步驟與取捨見 [docs/CLOUD.md](docs/CLOUD.md)。
+全部歷史、個人最佳與儀錶板仍是本機版才有。
