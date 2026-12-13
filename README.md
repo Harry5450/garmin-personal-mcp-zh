@@ -99,6 +99,10 @@ Personal API 有請求次數上限（實測 100 次）。Server 內建等待重�
 **資料會上傳到哪裡嗎？**
 不會。Server 只跟 Garmin 的 API 溝通，同步下來的資料存在你指定的本機資料夾（預設 `~/garmin-data`）。
 
+## 想自己加功能？
+
+看 [擴充指南](docs/EXTENDING.md)：架構說明、加新工具的四個步驟、官方 client 還有哪些方法可用、不要踩的坑。也可以把那份文件丟給你的 AI 助理，請它照著幫你加。
+
 ## 授權
 
 MIT。Garmin、Garmin Connect 為 Garmin Ltd. 的商標；本專案與 Garmin 無隸屬關係，使用 Personal API 須遵守 Garmin 的條款。
