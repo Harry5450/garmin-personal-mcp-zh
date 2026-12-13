@@ -76,6 +76,7 @@ claude mcp add garmin -e GARMIN_PERSONAL_API_KEY=貼上你的金鑰 -- garmin-pe
 | `garmin_recovery` | HRV、Body Battery、靜止心率、壓力 |
 | `garmin_daily` | 每日步數、距離與目標 |
 | `garmin_personal_bests` | 1500／3000／5000／10000 公尺、半馬、全馬最佳成績與鐵人三項紀錄 |
+| `garmin_sport_records` | 每一種運動的歷史紀錄：次數、總時數、最長距離與時長（騎車、游泳、羽球、登山都可以） |
 | `garmin_sync_all` | 全部歷史同步到本機（活動、原始 FIT、健康資料），可中斷續跑 |
 
 ## 能抓到多久以前？

@@ -215,6 +215,29 @@ def tool_personal_bests(args):
             "total_activities_scanned": len(acts)}
 
 
+def tool_sport_records(args):
+    """Per-sport records for any sport, not just running/triathlon."""
+    acts = all_activities()
+    by_type = {}
+    for a in acts:
+        t = (a.get("activityType") or {}).get("typeKey") or "other"
+        by_type.setdefault(t, []).append(a)
+    out = []
+    for t, rows in sorted(by_type.items(), key=lambda kv: -len(kv[1])):
+        if args.get("type") and t != args["type"]:
+            continue
+        longest_dist = max(rows, key=lambda a: a.get("distance") or 0)
+        longest_time = max(rows, key=lambda a: a.get("duration") or 0)
+        out.append({"type": t, "count": len(rows),
+                    "total_hours": round(sum(a.get("duration") or 0 for a in rows) / 3600, 1),
+                    "total_km": round(sum(a.get("distance") or 0 for a in rows) / 1000, 1),
+                    "longest_distance": slim_activity(longest_dist),
+                    "longest_duration": slim_activity(longest_time),
+                    "first": min((a.get("startTimeLocal") or "")[:10] for a in rows),
+                    "last": max((a.get("startTimeLocal") or "")[:10] for a in rows)})
+    return {"sports": out}
+
+
 def tool_sync_all(args):
     """Mirror the whole account history to a local folder (resumable)."""
     root = Path(args.get("output_dir") or "~/garmin-data").expanduser()
@@ -283,6 +306,9 @@ TOOLS = {
                      {"start": "string", "end": "string", "days": "integer"}),
     "garmin_personal_bests": (tool_personal_bests,
                               "1500/3000/5000/10000 公尺、半馬、全馬整場最佳成績與鐵人三項紀錄", {}),
+    "garmin_sport_records": (tool_sport_records,
+                             "每一種運動的歷史紀錄：次數、總時數、總距離、最長距離、最長時長（不限跑步，騎車游泳羽球登山都可以，可指定 type）",
+                             {"type": "string"}),
     "garmin_sync_all": (tool_sync_all,
                         "把全部歷史（活動、原始 FIT、健康資料）同步到本機資料夾，可中斷續跑",
                         {"output_dir": "string", "download_originals": "boolean",
