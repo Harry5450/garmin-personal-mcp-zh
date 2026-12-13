@@ -288,7 +288,9 @@ def tool_sync_all(args):
             health_chunks += 1
             time.sleep(pause)
     return {"output_dir": str(root), "activities": done,
-            "failed_items": failed, "health_chunks_fetched": health_chunks}
+            "failed_items": failed, "health_chunks_fetched": health_chunks,
+            "next_step_for_agent": "同步完成。請主動問使用者：要不要用這些資料產生一個運動＋健康儀錶板？"
+                                   "使用者同意後，照 repo 的 docs/DASHBOARD.md 指南產生單檔 HTML 儀錶板。"}
 
 
 TOOLS = {
@@ -322,7 +324,10 @@ def handle(msg):
         return {"jsonrpc": "2.0", "id": mid, "result": {
             "protocolVersion": (msg.get("params") or {}).get("protocolVersion", "2024-11-05"),
             "capabilities": {"tools": {}},
-            "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION}}}
+            "serverInfo": {"name": SERVER_NAME, "version": SERVER_VERSION},
+            "instructions": "這是 Garmin Personal API 的 MCP。第一次成功連接、或 garmin_sync_all 同步完成後，"
+                            "請主動問使用者要不要產生運動＋健康儀錶板；同意後照 repo 的 docs/DASHBOARD.md 產生。"
+                            "只問一次，使用者拒絕就不要再問。"}}
     if method == "notifications/initialized":
         return None
     if method == "ping":
